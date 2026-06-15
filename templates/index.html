@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Code Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>👨‍💼 Senior Code Reviewer</h1>
+            <p class="subtitle">Professional code analysis for Python & JavaScript/TypeScript</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-header">
+                    <h2>Paste Your Code</h2>
+                    <div class="language-selector">
+                        <label for="language">Language:</label>
+                        <select id="language">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="typescript">TypeScript</option>
+                        </select>
+                    </div>
+                </div>
+
+                <textarea
+                    id="code-input"
+                    class="code-input"
+                    placeholder="Paste your code here... (Python, JavaScript, or TypeScript)"
+                    spellcheck="false"
+                ></textarea>
+
+                <div class="input-footer">
+                    <button id="review-btn" class="btn btn-primary">Review Code</button>
+                    <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Code Review Results</h2>
+                    <button id="close-results-btn" class="btn-close">✕</button>
+                </div>
+
+                <!-- Summary -->
+                <div id="summary-box" class="review-box summary-box">
+                    <h3>📋 Summary</h3>
+                    <p id="summary-text"></p>
+                </div>
+
+                <!-- Major Issues -->
+                <div id="major-issues-box" class="review-box major-box" style="display: none;">
+                    <h3>❌ Major Issues (High Priority)</h3>
+                    <div id="major-issues-list" class="issues-list"></div>
+                </div>
+
+                <!-- Medium Issues -->
+                <div id="medium-issues-box" class="review-box medium-box" style="display: none;">
+                    <h3>⚠️ Medium Issues</h3>
+                    <div id="medium-issues-list" class="issues-list"></div>
+                </div>
+
+                <!-- Minor Improvements -->
+                <div id="minor-issues-box" class="review-box minor-box" style="display: none;">
+                    <h3>💡 Minor Improvements</h3>
+                    <div id="minor-issues-list" class="issues-list"></div>
+                </div>
+
+                <!-- Positive Observations -->
+                <div id="positive-box" class="review-box positive-box" style="display: none;">
+                    <h3>✨ Positive Observations</h3>
+                    <div id="positive-list" class="positive-list"></div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loading-spinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing code...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Senior Code Reviewer v1.0 | Powered by Python & Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
